@@ -3,3 +3,5 @@ pyyaml
 pandas
 dataframe_image
 matplotlib
+scipy
+openpyxl

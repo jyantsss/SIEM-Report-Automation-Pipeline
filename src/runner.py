@@ -8,6 +8,7 @@ from datetime import datetime
 from src.logpoint_client import LogpointClient
 from src.data_extractor import extract_table, extract_timechart
 from src.renderer import render_table_image, render_line_chart
+from src.excel_writer import save_table_excel
 from src.date_utils import get_previous_month_range, get_previous_month_tag
 
 logger = logging.getLogger(__name__)
@@ -63,8 +64,10 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     base_dir = os.path.join(output_root, client_name, month_tag)
     raw_dir = os.path.join(base_dir, "raw")
     images_dir = os.path.join(base_dir, "images")
+    excel_dir = os.path.join(base_dir, "excel")
     os.makedirs(raw_dir, exist_ok=True)
     os.makedirs(images_dir, exist_ok=True)
+    os.makedirs(excel_dir, exist_ok=True)
 
     report_items = cfg["report_items"]
     total = len(report_items)
@@ -101,6 +104,10 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 # list per row), so use the dedicated timechart extractor
                 df = extract_timechart(result)
                 render_line_chart(df, image_path, title=title)
+            elif viz == "excel":
+                df = extract_table(result, fields=item.get("fields"))
+                excel_path = os.path.join(excel_dir, f"{tag}.xlsx")
+                save_table_excel(df, excel_path)
             else:
                 df = extract_table(result, fields=item.get("fields"))
                 render_table_image(df, image_path)
@@ -129,6 +136,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     success_count = sum(1 for _, status, _ in results_summary if status == "SUCCESS")
     logger.info(f"Completed {success_count}/{total} queries successfully.")
     logger.info(f"Images saved to: {images_dir}")
+    logger.info(f"Excel files saved to: {excel_dir}")
     logger.info(f"Raw JSON saved to: {raw_dir}")
 
     return results_summary

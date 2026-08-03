@@ -1,0 +1,53 @@
+{
+  "num_aggregated": 132,
+  "columns": [
+    "count()"
+  ],
+  "query_type": "chart",
+  "rows": [
+    {
+      "_type_str": " service count()",
+      "service": "https",
+      "count()": 117,
+      "_type_num": " count()",
+      "_type_ip": "",
+      "_group": [
+        "https"
+      ]
+    },
+    {
+      "_type_str": " service count()",
+      "service": "Web",
+      "count()": 15,
+      "_type_num": " count()",
+      "_type_ip": "",
+      "_group": [
+        "Web"
+      ]
+    }
+  ],
+  "version": 23,
+  "grouping": [
+    "service"
+  ],
+  "time_range": [
+    1782864000,
+    1785542399
+  ],
+  "interesting_fields": [],
+  "success": true,
+  "orig_search_id": "5bfce435-ee5a-435d-9f0a-c49a02f7dcc0",
+  "final": true,
+  "totalPages": 1,
+  "complete": true,
+  "showAdditionalPanels": true,
+  "status": {
+    "LogPointDataNode": {
+      "Firewall": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 132
+      }
+    }
+  }
+}

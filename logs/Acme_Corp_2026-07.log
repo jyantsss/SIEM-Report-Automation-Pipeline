@@ -23,3 +23,16 @@
 2026-08-03 13:26:38,022 [INFO] Completed 1/1 queries successfully.
 2026-08-03 13:26:38,022 [INFO] Images saved to: output\Acme_Corp\2026-07\images
 2026-08-03 13:26:38,022 [INFO] Raw JSON saved to: output\Acme_Corp\2026-07\raw
+2026-08-03 14:38:04,260 [INFO] === Starting report run for Acme_Corp (2026-07) ===
+2026-08-03 14:38:04,261 [INFO] Using time_range: 2026/07/01 00:00:00 To 2026/07/31 23:59:59
+2026-08-03 14:38:04,262 [INFO] [1/1] Running query 'top services' - Top Services
+2026-08-03 14:38:04,369 [INFO] Submitted search_id=5bfce435-ee5a-435d-9f0a-c49a02f7dcc0 for query: service=* | chart count() by service
+2026-08-03 14:38:10,807 [INFO] search_id=5bfce435-ee5a-435d-9f0a-c49a02f7dcc0 completed in ~6s
+2026-08-03 14:38:11,106 [INFO] Saved Excel file: output\Acme_Corp\2026-07\excel\top services.xlsx
+2026-08-03 14:38:11,106 [INFO] [1/1] 'top services' completed successfully.
+2026-08-03 14:38:11,106 [INFO] === Run summary ===
+2026-08-03 14:38:11,106 [INFO]   top services: SUCCESS
+2026-08-03 14:38:11,107 [INFO] Completed 1/1 queries successfully.
+2026-08-03 14:38:11,107 [INFO] Images saved to: output\Acme_Corp\2026-07\images
+2026-08-03 14:38:11,107 [INFO] Excel files saved to: output\Acme_Corp\2026-07\excel
+2026-08-03 14:38:11,107 [INFO] Raw JSON saved to: output\Acme_Corp\2026-07\raw

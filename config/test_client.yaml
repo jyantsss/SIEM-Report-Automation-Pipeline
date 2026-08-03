@@ -32,17 +32,25 @@ defaults:
 # first run to confirm the auto-detected fields look right.
 report_items:
 
-  - tag: "timechart"
-    title: "Timechart"
-    query: "|timechart count()"
-    repos:
+    - tag: "top services"
+      title: "Top Services"
+      query: "service=* | chart count() by service"
+      repos:
       - "127.0.0.1:5504/Firewall"
-      - "127.0.0.1:5504/HaProxy"
-      - "127.0.0.1:5504/Linux"
-      - "127.0.0.1:5504/Security_Devices"
-      - "127.0.0.1:5504/Windows"
-    limit: 500   # matches the "limit 40" inside the query itself
-    viz: "line_chart"
+      limit: 500   # matches the "limit 40" inside the query itself
+      fields: ["service", "count()"]
+      viz: "excel"
+  # - tag: "timechart"
+  #   title: "Timechart"
+  #   query: "|timechart count()"
+  #   repos:
+  #     - "127.0.0.1:5504/Firewall"
+  #     - "127.0.0.1:5504/HaProxy"
+  #     - "127.0.0.1:5504/Linux"
+  #     - "127.0.0.1:5504/Security_Devices"
+  #     - "127.0.0.1:5504/Windows"
+  #   limit: 500   # matches the "limit 40" inside the query itself
+  #   viz: "line_chart"
 
   # - tag: "top_devices"
   #   title: "Top Devices"
