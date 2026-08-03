@@ -4,7 +4,8 @@ client_name: "Acme Corp"
 logpoint:
   host: "https://192.168.119.199"
   username: "thakurj"
-  secret_key: "dc7b602dd9281e92c6bc606c1b8bd606"   # move to env var before production use
+  secret_key: "dc7b602dd9281e92c6bc606c1b8bd606"
+  verify_ssl: false   # move to env var before production use
   # Default repos, if not specified
   repos:
     - "127.0.0.1:5504/Firewall"
@@ -18,7 +19,6 @@ logpoint:
 
 # Global settings for every query
 defaults:
-  time_range: "2026/07/01 00:00:00 To 2026/07/31 23:59:00"
   limit: 100
   poll_interval: 2      # seconds between polls
   max_wait: 3000          # seconds before giving up on one query

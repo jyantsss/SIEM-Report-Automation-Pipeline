@@ -8,6 +8,7 @@ from datetime import datetime
 from src.logpoint_client import LogpointClient
 from src.data_extractor import extract_table, extract_timechart
 from src.renderer import render_table_image, render_line_chart
+from src.date_utils import get_previous_month_range, get_previous_month_tag
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +36,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     cfg = load_config(config_path)
 
     client_name = cfg["client_name"].replace(" ", "_")
-    month_tag = datetime.now().strftime("%Y-%m")
+    month_tag = get_previous_month_tag()   # e.g. "2026-07" - the period the report covers
 
     setup_logging(client_name, month_tag, logs_root)
     logger.info(f"=== Starting report run for {client_name} ({month_tag}) ===")
@@ -51,6 +52,12 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
 
     defaults = cfg.get("defaults", {})
     delay_between_queries = defaults.get("delay_between_queries", 3)
+
+    # If the config doesn't set defaults.time_range, automatically use the
+    # full previous calendar month - matches how these reports are actually
+    # run (1st week of the month, reporting on the month that just ended).
+    default_time_range = defaults.get("time_range") or get_previous_month_range()
+    logger.info(f"Using time_range: {default_time_range}")
 
     # Set up output folders for this client/month
     base_dir = os.path.join(output_root, client_name, month_tag)
@@ -73,7 +80,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
 
             result = client.run_search(
                 query=item["query"],
-                time_range=item.get("time_range", defaults.get("time_range", "Last 24 hours")),
+                time_range=item.get("time_range", default_time_range),
                 repos=query_repos,
                 limit=item.get("limit", defaults.get("limit", 100)),
                 poll_interval=defaults.get("poll_interval", 2),

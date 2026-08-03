@@ -1,0 +1,372 @@
+{
+  "num_aggregated": 62290636,
+  "columns": [
+    "count()"
+  ],
+  "query_type": "timechart",
+  "rows": [
+    {
+      "timestamp": "1782864000",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1782950400",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783036800",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783123200",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783209600",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783296000",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783382400",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783468800",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783555200",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 2898542,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1783641600",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3052569,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1783728000",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1460318,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1783814400",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1506669,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1783900800",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 2633056,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1783987200",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3144634,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784073600",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3077711,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784160000",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3191111,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784246400",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3135818,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784332800",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1292488,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784419200",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1323543,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784505600",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3274558,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784592000",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3307086,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784678400",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3005788,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784764800",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3108778,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784851200",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 2721066,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1784937600",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1337384,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785024000",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 1340320,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785110400",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3855571,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785196800",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3600656,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785283200",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3595859,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785369600",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3178680,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    },
+    {
+      "timestamp": "1785456000",
+      "expanded": true,
+      "children": [
+        {
+          "display": true,
+          "count()": 3248431,
+          "leaf": true,
+          "group": []
+        }
+      ]
+    }
+  ],
+  "version": 162,
+  "grouping": [
+    "bucket(log_ts,86400,1782864000)"
+  ],
+  "time_range": [
+    1782864000,
+    1785542399
+  ],
+  "interesting_fields": [],
+  "success": true,
+  "orig_search_id": "ac2c5828-675c-4323-a73e-f9dd9623704f",
+  "final": true,
+  "unique_groups": [
+    []
+  ],
+  "totalPages": 1,
+  "complete": true,
+  "showAdditionalPanels": true,
+  "status": {
+    "LogPointDataNode": {
+      "Security_Devices": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 0
+      },
+      "Linux": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 55412
+      },
+      "HaProxy": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 0
+      },
+      "Windows": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 0
+      },
+      "Firewall": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 62235224
+      }
+    }
+  }
+}

@@ -11,3 +11,15 @@
 2026-07-31 17:27:53,809 [INFO] [2/5] 'top_alerts' completed successfully.
 2026-07-31 17:27:56,810 [INFO] [3/5] Running query 'internal_to_external_distinct_dest' - Internal Source to Distinct External Destination
 2026-07-31 17:27:56,936 [INFO] Submitted search_id=385a0969-f178-4f4b-8144-050e384704c4 for query: source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10
+2026-08-03 13:25:55,451 [INFO] === Starting report run for Acme_Corp (2026-07) ===
+2026-08-03 13:25:55,451 [INFO] Using time_range: 2026/07/01 00:00:00 To 2026/07/31 23:59:59
+2026-08-03 13:25:55,451 [INFO] [1/1] Running query 'timechart' - Timechart
+2026-08-03 13:25:55,538 [INFO] Submitted search_id=ac2c5828-675c-4323-a73e-f9dd9623704f for query: |timechart count()
+2026-08-03 13:26:37,849 [INFO] search_id=ac2c5828-675c-4323-a73e-f9dd9623704f completed in ~40s
+2026-08-03 13:26:38,021 [INFO] Saved line chart image: output\Acme_Corp\2026-07\images\timechart.png
+2026-08-03 13:26:38,021 [INFO] [1/1] 'timechart' completed successfully.
+2026-08-03 13:26:38,021 [INFO] === Run summary ===
+2026-08-03 13:26:38,022 [INFO]   timechart: SUCCESS
+2026-08-03 13:26:38,022 [INFO] Completed 1/1 queries successfully.
+2026-08-03 13:26:38,022 [INFO] Images saved to: output\Acme_Corp\2026-07\images
+2026-08-03 13:26:38,022 [INFO] Raw JSON saved to: output\Acme_Corp\2026-07\raw
