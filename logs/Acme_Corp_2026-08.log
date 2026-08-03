@@ -188,3 +188,14 @@
 2026-08-03 13:12:18,480 [INFO] Completed 1/1 queries successfully.
 2026-08-03 13:12:18,480 [INFO] Images saved to: output\Acme_Corp\2026-08\images
 2026-08-03 13:12:18,480 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw
+2026-08-03 13:17:44,186 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 13:17:44,187 [INFO] [1/1] Running query 'timechart' - Timechart
+2026-08-03 13:17:44,271 [INFO] Submitted search_id=c37c7e16-114c-4a43-af03-5162699a2ad2 for query: |timechart count()
+2026-08-03 13:17:44,339 [INFO] search_id=c37c7e16-114c-4a43-af03-5162699a2ad2 completed in ~0s
+2026-08-03 13:17:44,514 [INFO] Saved line chart image: output\Acme_Corp\2026-08\images\timechart.png
+2026-08-03 13:17:44,514 [INFO] [1/1] 'timechart' completed successfully.
+2026-08-03 13:17:44,514 [INFO] === Run summary ===
+2026-08-03 13:17:44,514 [INFO]   timechart: SUCCESS
+2026-08-03 13:17:44,515 [INFO] Completed 1/1 queries successfully.
+2026-08-03 13:17:44,515 [INFO] Images saved to: output\Acme_Corp\2026-08\images
+2026-08-03 13:17:44,515 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw

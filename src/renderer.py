@@ -104,6 +104,7 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
 
     ax.set_title(title)
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(x_num.min(), x_num.max())
 
     # Date-aware x-axis: automatically picks sensible labels (dates for
     # wide ranges, times for narrow ranges) instead of a fixed format
