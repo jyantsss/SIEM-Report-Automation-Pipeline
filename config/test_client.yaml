@@ -1,0 +1,104 @@
+
+client_name: "Acme Corp"
+
+logpoint:
+  host: "https://192.168.119.199"
+  username: "thakurj"
+  secret_key: "dc7b602dd9281e92c6bc606c1b8bd606"   # move to env var before production use
+  # Default repos, if not specified
+  repos:
+    - "127.0.0.1:5504/Firewall"
+    - "127.0.0.1:5504/HaProxy"
+    - "127.0.0.1:5504/Linux"
+    - "127.0.0.1:5504/Security_Devices"
+    - "127.0.0.1:5504/Windows"
+    - "127.0.0.1:5504/_LogPointAlerts"
+    - "127.0.0.1:5504/_logpoint"
+    - "127.0.0.1:5504/default"
+
+# Global settings for every query
+defaults:
+  time_range: "Last 30 days"
+  limit: 100
+  poll_interval: 2      # seconds between polls
+  max_wait: 3000          # seconds before giving up on one query
+  delay_between_queries: 3   # seconds to pause AFTER one query finishes, before starting next
+
+
+# "fields" is optional per query - if omitted, the extractor auto-detects
+# every field that isn't Logpoint's internal metadata (useful for
+# timechart, where the exact bucket field name isn't known ahead of time).
+# Check the raw JSON in output/<client>/<month>/raw/<tag>.json after the
+# first run to confirm the auto-detected fields look right.
+report_items:
+
+  - tag: "timechart"
+    title: "Timechart"
+    query: "|timechart count()"
+    repos:
+      - "127.0.0.1:5504/Firewall"
+      - "127.0.0.1:5504/HaProxy"
+      - "127.0.0.1:5504/Linux"
+      - "127.0.0.1:5504/Security_Devices"
+      - "127.0.0.1:5504/Windows"
+    fields: ["timestamp", "children.0.count()"]
+    limit: 500   # matches the "limit 40" inside the query itself
+    viz: "line_chart"
+
+  - tag: "top_devices"
+    title: "Top Devices"
+    query: "device_name=* |chart count() by device_name order by count() desc limit 40"
+    repos:
+      - "127.0.0.1:5504/Firewall"
+      - "127.0.0.1:5504/HaProxy"
+      - "127.0.0.1:5504/Linux"
+      - "127.0.0.1:5504/Security_Devices"
+      - "127.0.0.1:5504/Windows"
+    fields: ["device_name", "count()"]
+    limit: 40   # matches the "limit 40" inside the query itself
+    viz: "table"
+
+  - tag: "top_alerts"
+    title: "Top Alerts"
+    query: "alert_name=* |chart count() by alert_name order by count() desc limit 10"
+    repos:
+      - "127.0.0.1:5504/_logpoint"
+    fields: ["alert_name", "count()"]
+    limit: 10
+    viz: "table"
+
+  - tag: "internal_to_external_distinct_dest"
+    title: "Internal Source to Distinct External Destination"
+    query: "source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10"
+    repos:
+      - "127.0.0.1:5504/Firewall"
+    fields: ["source_address", "distinct_count(destination_address)"]
+    limit: 10
+    viz: "table"
+
+  - tag: "external_to_internal_distinct_source"
+    title: "Distinct External Source to Internal Destination"
+    query: "-source_address IN HOMENET destination_address IN HOMENET |chart distinct_count(source_address) by destination_address limit 10"
+    repos:
+      - "127.0.0.1:5504/Firewall"
+    fields: ["destination_address", "distinct_count(source_address)"]
+    limit: 10
+    viz: "table"
+
+  - tag: "internal_to_external_threat_intel"
+    title: "Internal Host Communicating with External Host (Threat Intelligence)"
+    query: "source_address in HOMENET destination_address=* action=accept |process ti(destination_address) |chart count() by source_address,destination_address, action order by count() desc"
+    repos:
+      - "127.0.0.1:5504/Firewall"
+    fields: ["source_address", "destination_address", "action", "count()"]
+    limit: 100
+    viz: "table"
+
+  
+  # - tag: "unique_short_name"
+  #   title: "Human Readable Title For The Report"
+  #   query: "your logpoint query here"
+  #   repos: ["127.0.0.1:5504/SomeRepo"]     # optional, defaults to logpoint.repos if omitted
+  #   fields: ["field1", "field2"]            # optional, auto-detects if omitted
+  #   time_range: "Last 7 days"                # optional override of default
+  #   limit: 50                                 # optional override of default

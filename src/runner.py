@@ -1,0 +1,127 @@
+import os
+import json
+import time
+import logging
+import yaml
+from datetime import datetime
+
+from src.logpoint_client import LogpointClient
+from src.data_extractor import extract_table, extract_timechart
+from src.renderer import render_table_image, render_line_chart
+
+logger = logging.getLogger(__name__)
+
+
+def load_config(config_path):
+    with open(config_path, "r") as f:
+        return yaml.safe_load(f)
+
+
+def setup_logging(client_name, month_tag, logs_dir):
+    os.makedirs(logs_dir, exist_ok=True)
+    log_file = os.path.join(logs_dir, f"{client_name}_{month_tag}.log")
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        handlers=[
+            logging.FileHandler(log_file),
+            logging.StreamHandler(),  # also print to console
+        ],
+    )
+
+
+def run_client_report(config_path, output_root="output", logs_root="logs"):
+    cfg = load_config(config_path)
+
+    client_name = cfg["client_name"].replace(" ", "_")
+    month_tag = datetime.now().strftime("%Y-%m")
+
+    setup_logging(client_name, month_tag, logs_root)
+    logger.info(f"=== Starting report run for {client_name} ({month_tag}) ===")
+
+    lp_cfg = cfg["logpoint"]
+    client = LogpointClient(
+        host=lp_cfg["host"],
+        username=lp_cfg["username"],
+        secret_key=lp_cfg["secret_key"],
+        verify_ssl=lp_cfg.get("verify_ssl", False),
+    )
+    default_repos = lp_cfg["repos"]
+
+    defaults = cfg.get("defaults", {})
+    delay_between_queries = defaults.get("delay_between_queries", 3)
+
+    # Set up output folders for this client/month
+    base_dir = os.path.join(output_root, client_name, month_tag)
+    raw_dir = os.path.join(base_dir, "raw")
+    images_dir = os.path.join(base_dir, "images")
+    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(images_dir, exist_ok=True)
+
+    report_items = cfg["report_items"]
+    total = len(report_items)
+    results_summary = []
+
+    for idx, item in enumerate(report_items, start=1):
+        tag = item["tag"]
+        title = item.get("title", tag)
+        logger.info(f"[{idx}/{total}] Running query '{tag}' - {title}")
+
+        try:
+            query_repos = item.get("repos", default_repos)
+
+            result = client.run_search(
+                query=item["query"],
+                time_range=item.get("time_range", defaults.get("time_range", "Last 24 hours")),
+                repos=query_repos,
+                limit=item.get("limit", defaults.get("limit", 100)),
+                poll_interval=defaults.get("poll_interval", 2),
+                max_wait=defaults.get("max_wait", 120),
+            )
+
+            # Save raw JSON for audit / re-render without re-querying
+            raw_path = os.path.join(raw_dir, f"{tag}.json")
+            with open(raw_path, "w") as f:
+                json.dump(result, f, indent=2)
+
+            # Extract + render
+            viz = item.get("viz", "table")
+            image_path = os.path.join(images_dir, f"{tag}.png")
+
+            if viz == "line_chart":
+                # timechart rows are nested (count() is inside a "children"
+                # list per row), so use the dedicated timechart extractor
+                df = extract_timechart(result)
+                render_line_chart(df, image_path, title=title)
+            else:
+                df = extract_table(result, fields=item.get("fields"))
+                render_table_image(df, image_path)
+
+            results_summary.append((tag, "SUCCESS", None))
+            logger.info(f"[{idx}/{total}] '{tag}' completed successfully.")
+
+        except Exception as e:
+            logger.error(f"[{idx}/{total}] '{tag}' FAILED: {e}")
+            results_summary.append((tag, "FAILED", str(e)))
+
+        # Deliberate pause between queries to keep load low on the client's
+        # Logpoint instance, even though each call above already blocks
+        # until that query is fully done.
+        if idx < total:
+            time.sleep(delay_between_queries)
+
+    # Final summary
+    logger.info("=== Run summary ===")
+    for tag, status, error in results_summary:
+        if status == "SUCCESS":
+            logger.info(f"  {tag}: SUCCESS")
+        else:
+            logger.warning(f"  {tag}: FAILED - {error}")
+
+    success_count = sum(1 for _, status, _ in results_summary if status == "SUCCESS")
+    logger.info(f"Completed {success_count}/{total} queries successfully.")
+    logger.info(f"Images saved to: {images_dir}")
+    logger.info(f"Raw JSON saved to: {raw_dir}")
+
+    return results_summary

@@ -1,0 +1,133 @@
+{
+  "num_aggregated": 204,
+  "columns": [
+    "distinct_count(source_address)"
+  ],
+  "query_type": "chart",
+  "rows": [
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "10.39.125.3",
+      "distinct_count(source_address)": 6,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "10.39.125.3"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "10.39.29.3",
+      "distinct_count(source_address)": 6,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "10.39.29.3"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "172.19.0.1",
+      "distinct_count(source_address)": 4,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "172.19.0.1"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "10.189.19.137",
+      "distinct_count(source_address)": 2,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "10.189.19.137"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "192.168.1.66",
+      "distinct_count(source_address)": 2,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "192.168.1.66"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "172.30.249.144",
+      "distinct_count(source_address)": 1,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "172.30.249.144"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "10.85.156.73",
+      "distinct_count(source_address)": 1,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "10.85.156.73"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "192.168.254.2",
+      "distinct_count(source_address)": 1,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "192.168.254.2"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "10.187.116.222",
+      "distinct_count(source_address)": 1,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "10.187.116.222"
+      ]
+    },
+    {
+      "_type_str": " destination_address distinct_count(source_address)",
+      "destination_address": "192.168.116.156",
+      "distinct_count(source_address)": 1,
+      "_type_num": " distinct_count(source_address)",
+      "_type_ip": "",
+      "_group": [
+        "192.168.116.156"
+      ]
+    }
+  ],
+  "version": 26,
+  "grouping": [
+    "destination_address"
+  ],
+  "time_range": [
+    1783148076,
+    1785740076
+  ],
+  "interesting_fields": [],
+  "success": true,
+  "orig_search_id": "57d67a4b-4e08-4f59-8da6-52938fa87d24",
+  "final": true,
+  "totalPages": 1,
+  "complete": true,
+  "showAdditionalPanels": true,
+  "status": {
+    "LogPointDataNode": {
+      "Firewall": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 204
+      }
+    }
+  }
+}

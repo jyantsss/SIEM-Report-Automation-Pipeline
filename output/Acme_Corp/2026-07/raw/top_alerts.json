@@ -1,0 +1,32 @@
+{
+  "num_aggregated": 0,
+  "columns": [
+    "count()"
+  ],
+  "query_type": "chart",
+  "rows": [],
+  "version": 23,
+  "grouping": [
+    "alert_name"
+  ],
+  "time_range": [
+    1782906171,
+    1785498171
+  ],
+  "interesting_fields": [],
+  "success": true,
+  "orig_search_id": "7b865635-f4a8-4df8-9183-2294723b11e7",
+  "final": true,
+  "totalPages": 0,
+  "complete": true,
+  "showAdditionalPanels": true,
+  "status": {
+    "LogPointDataNode": {
+      "_logpoint": {
+        "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
+        "final": true,
+        "num_aggregated": 0
+      }
+    }
+  }
+}

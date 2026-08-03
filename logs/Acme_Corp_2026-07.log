@@ -1,0 +1,13 @@
+2026-07-31 17:27:04,881 [INFO] === Starting report run for Acme_Corp (2026-07) ===
+2026-07-31 17:27:04,883 [INFO] [1/5] Running query 'top_devices' - Top Devices
+2026-07-31 17:27:04,983 [INFO] Submitted search_id=70520dd5-54b6-4fd5-9305-ddb439588e40 for query: device_name=* |chart count() by device_name order by count() desc limit 40
+2026-07-31 17:27:42,754 [INFO] search_id=70520dd5-54b6-4fd5-9305-ddb439588e40 completed in ~36s
+2026-07-31 17:27:48,373 [INFO] Saved table image: output\Acme_Corp\2026-07\images\top_devices.png
+2026-07-31 17:27:48,374 [INFO] [1/5] 'top_devices' completed successfully.
+2026-07-31 17:27:51,375 [INFO] [2/5] Running query 'top_alerts' - Top Alerts
+2026-07-31 17:27:51,498 [INFO] Submitted search_id=7b865635-f4a8-4df8-9183-2294723b11e7 for query: alert_name=* |chart count() by alert_name order by count() desc limit 10
+2026-07-31 17:27:53,800 [INFO] search_id=7b865635-f4a8-4df8-9183-2294723b11e7 completed in ~2s
+2026-07-31 17:27:53,808 [WARNING] Empty DataFrame - skipping image render for output\Acme_Corp\2026-07\images\top_alerts.png
+2026-07-31 17:27:53,809 [INFO] [2/5] 'top_alerts' completed successfully.
+2026-07-31 17:27:56,810 [INFO] [3/5] Running query 'internal_to_external_distinct_dest' - Internal Source to Distinct External Destination
+2026-07-31 17:27:56,936 [INFO] Submitted search_id=385a0969-f178-4f4b-8144-050e384704c4 for query: source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10
