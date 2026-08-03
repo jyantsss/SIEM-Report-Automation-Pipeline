@@ -1,5 +1,5 @@
 {
-  "num_aggregated": 66013652,
+  "num_aggregated": 66075708,
   "columns": [
     "count()"
   ],
@@ -8,7 +8,7 @@
     {
       "_type_str": " device_name count()",
       "device_name": "Firewall",
-      "count()": 65957460,
+      "count()": 66019516,
       "_type_num": " count()",
       "_type_ip": "",
       "_group": [
@@ -31,12 +31,12 @@
     "device_name"
   ],
   "time_range": [
-    1783147670,
-    1785739670
+    1783148748,
+    1785740748
   ],
   "interesting_fields": [],
   "success": true,
-  "orig_search_id": "18ca4a0d-7ee2-4b60-9df7-5349c7e2cb97",
+  "orig_search_id": "57c2f01d-ac3e-453c-9fac-1ba1c9e28e8e",
   "final": true,
   "totalPages": 1,
   "complete": true,
@@ -66,7 +66,7 @@
       "Firewall": {
         "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
         "final": true,
-        "num_aggregated": 65957460
+        "num_aggregated": 66019516
       }
     }
   }

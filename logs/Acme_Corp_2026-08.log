@@ -127,3 +127,21 @@
 2026-08-03 12:40:05,195 [INFO] Completed 5/6 queries successfully.
 2026-08-03 12:40:05,195 [INFO] Images saved to: output\Acme_Corp\2026-08\images
 2026-08-03 12:40:05,195 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw
+2026-08-03 12:49:59,038 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 12:49:59,039 [INFO] [1/6] Running query 'timechart' - Timechart
+2026-08-03 12:49:59,155 [INFO] Submitted search_id=951f8451-4497-4711-b338-05c896772e74 for query: |timechart count()
+2026-08-03 12:50:45,347 [INFO] search_id=951f8451-4497-4711-b338-05c896772e74 completed in ~44s
+2026-08-03 12:50:45,631 [INFO] Saved line chart image: output\Acme_Corp\2026-08\images\timechart.png
+2026-08-03 12:50:45,631 [INFO] [1/6] 'timechart' completed successfully.
+2026-08-03 12:50:48,632 [INFO] [2/6] Running query 'top_devices' - Top Devices
+2026-08-03 12:50:48,771 [INFO] Submitted search_id=57c2f01d-ac3e-453c-9fac-1ba1c9e28e8e for query: device_name=* |chart count() by device_name order by count() desc limit 40
+2026-08-03 12:51:26,190 [INFO] search_id=57c2f01d-ac3e-453c-9fac-1ba1c9e28e8e completed in ~36s
+2026-08-03 12:51:27,756 [INFO] Saved table image: output\Acme_Corp\2026-08\images\top_devices.png
+2026-08-03 12:51:27,756 [INFO] [2/6] 'top_devices' completed successfully.
+2026-08-03 12:51:30,757 [INFO] [3/6] Running query 'top_alerts' - Top Alerts
+2026-08-03 12:51:30,849 [INFO] Submitted search_id=8fd665a9-21a9-465f-8241-56ba1602d5f2 for query: alert_name=* |chart count() by alert_name order by count() desc limit 10
+2026-08-03 12:51:32,989 [INFO] search_id=8fd665a9-21a9-465f-8241-56ba1602d5f2 completed in ~2s
+2026-08-03 12:51:32,993 [WARNING] Empty DataFrame - skipping image render for output\Acme_Corp\2026-08\images\top_alerts.png
+2026-08-03 12:51:32,994 [INFO] [3/6] 'top_alerts' completed successfully.
+2026-08-03 12:51:35,994 [INFO] [4/6] Running query 'internal_to_external_distinct_dest' - Internal Source to Distinct External Destination
+2026-08-03 12:51:36,089 [INFO] Submitted search_id=cbe993b9-7b93-46a1-a511-2f70b5e7a6c5 for query: source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10

@@ -19,6 +19,26 @@ def render_table_image(df, out_path):
     logger.info(f"Saved table image: {out_path}")
 
 
+def _parse_timestamp(value):
+    """
+    Parses a single timestamp value that could be:
+    - an epoch number in seconds (e.g. 1783209600)
+    - an epoch number in milliseconds (e.g. 1783209600000)
+    - an already-formatted date string (e.g. "2026/08/03 06:28:48")
+    Logpoint can mix these within the same result set, so each value is
+    checked individually rather than assuming the whole column matches
+    one format.
+    """
+    try:
+        numeric = float(value)
+        if numeric > 1e12:
+            return pd.to_datetime(numeric, unit="ms")
+        else:
+            return pd.to_datetime(numeric, unit="s")
+    except (TypeError, ValueError):
+        return pd.to_datetime(value)
+
+
 def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     """
     Renders a time series DataFrame as a line chart PNG (matches the
@@ -36,18 +56,7 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     x_field = x_field or df.columns[0]
     y_field = y_field or df.columns[-1]
 
-    x = df[x_field]
-
-    # timestamp field may come back as unix epoch (seconds), epoch
-    # milliseconds, or an already-formatted date string - handle all three
-    if pd.api.types.is_numeric_dtype(x):
-        # if values look like milliseconds (13 digits), convert to seconds first
-        if x.iloc[0] > 1e12:
-            x = pd.to_datetime(x, unit="ms")
-        else:
-            x = pd.to_datetime(x, unit="s")
-    else:
-        x = pd.to_datetime(x)
+    x = df[x_field].apply(_parse_timestamp)
 
     fig, ax = plt.subplots(figsize=(12, 5))
     ax.plot(x, df[y_field], marker="o", color="#4B2E83",

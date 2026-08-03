@@ -1,5 +1,5 @@
 {
-  "num_aggregated": 66009855,
+  "num_aggregated": 66072832,
   "columns": [
     "count()"
   ],
@@ -331,7 +331,7 @@
       "children": [
         {
           "display": true,
-          "count()": 1149941,
+          "count()": 1212918,
           "leaf": true,
           "group": []
         }
@@ -348,7 +348,7 @@
   ],
   "interesting_fields": [],
   "success": true,
-  "orig_search_id": "10cf1617-098d-4678-a81f-aff2a6723360",
+  "orig_search_id": "951f8451-4497-4711-b338-05c896772e74",
   "final": true,
   "unique_groups": [
     []
@@ -381,7 +381,7 @@
       "Firewall": {
         "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
         "final": true,
-        "num_aggregated": 65953663
+        "num_aggregated": 66016640
       }
     }
   }
