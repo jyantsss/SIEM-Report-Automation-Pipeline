@@ -1,10 +1,30 @@
 {
-  "num_aggregated": 66072832,
+  "num_aggregated": 62288227,
   "columns": [
     "count()"
   ],
   "query_type": "timechart",
   "rows": [
+    {
+      "timestamp": "1782864000",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1782950400",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783036800",
+      "expanded": true,
+      "children": []
+    },
+    {
+      "timestamp": "1783123200",
+      "expanded": true,
+      "children": []
+    },
     {
       "timestamp": "1783209600",
       "expanded": true,
@@ -295,60 +315,24 @@
       "children": [
         {
           "display": true,
-          "count()": 3248447,
-          "leaf": true,
-          "group": []
-        }
-      ]
-    },
-    {
-      "timestamp": "1785542400",
-      "expanded": true,
-      "children": [
-        {
-          "display": true,
-          "count()": 1281080,
-          "leaf": true,
-          "group": []
-        }
-      ]
-    },
-    {
-      "timestamp": "1785628800",
-      "expanded": true,
-      "children": [
-        {
-          "display": true,
-          "count()": 1288182,
-          "leaf": true,
-          "group": []
-        }
-      ]
-    },
-    {
-      "timestamp": "1785715200",
-      "expanded": true,
-      "children": [
-        {
-          "display": true,
-          "count()": 1212918,
+          "count()": 3246022,
           "leaf": true,
           "group": []
         }
       ]
     }
   ],
-  "version": 174,
+  "version": 162,
   "grouping": [
-    "bucket(log_ts,86400,1783209600)"
+    "bucket(log_ts,86400,1782864000)"
   ],
   "time_range": [
-    1783209600,
-    1785801600
+    1782864000,
+    1785542340
   ],
   "interesting_fields": [],
   "success": true,
-  "orig_search_id": "951f8451-4497-4711-b338-05c896772e74",
+  "orig_search_id": "15f3ea06-6ae6-4a7f-9c44-d7dbaab4f3bd",
   "final": true,
   "unique_groups": [
     []
@@ -366,7 +350,7 @@
       "Linux": {
         "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
         "final": true,
-        "num_aggregated": 56192
+        "num_aggregated": 55412
       },
       "HaProxy": {
         "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
@@ -381,7 +365,7 @@
       "Firewall": {
         "@class": "com.logpoint.libcommon.merger.api.AggregationStatus",
         "final": true,
-        "num_aggregated": 66016640
+        "num_aggregated": 62232815
       }
     }
   }

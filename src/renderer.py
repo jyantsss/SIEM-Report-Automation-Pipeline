@@ -3,6 +3,9 @@ import matplotlib
 matplotlib.use("Agg")  # no GUI needed, just save to file
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+from matplotlib.ticker import FuncFormatter
+import numpy as np
+from scipy.interpolate import make_interp_spline
 import pandas as pd
 import logging
 
@@ -39,10 +42,23 @@ def _parse_timestamp(value):
         return pd.to_datetime(value)
 
 
+def _human_format_y(value, pos):
+    """Formats y-axis ticks as 3M / 1.5K / 250 instead of scientific notation."""
+    abs_value = abs(value)
+    if abs_value >= 1_000_000:
+        formatted = f"{value / 1_000_000:.1f}M"
+    elif abs_value >= 1_000:
+        formatted = f"{value / 1_000:.1f}K"
+    else:
+        return f"{value:.0f}"
+    return formatted.replace(".0M", "M").replace(".0K", "K")
+
+
 def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     """
-    Renders a time series DataFrame as a line chart PNG (matches the
-    Logpoint timechart style: purple line, markers, time on x-axis).
+    Renders a time series DataFrame as a smoothed line chart PNG, styled
+    to match Logpoint's timechart look: purple curve, markers at actual
+    data points, K/M-formatted y-axis, and date-aware x-axis labels.
 
     x_field: column to use for the x-axis (timestamps). Defaults to the
              first column if not given.
@@ -56,17 +72,50 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     x_field = x_field or df.columns[0]
     y_field = y_field or df.columns[-1]
 
-    x = df[x_field].apply(_parse_timestamp)
+    x_dates = df[x_field].apply(_parse_timestamp)
+    y_values = df[y_field].fillna(0).astype(float).values
+    x_num = mdates.date2num(x_dates)
+
+    # drop any points where the timestamp itself failed to parse (NaT)
+    valid = ~pd.isna(x_num)
+    x_num = x_num[valid]
+    y_values = y_values[valid]
+
+    if len(x_num) == 0:
+        logger.warning(f"No valid data points after cleaning - skipping chart render for {out_path}")
+        return
 
     fig, ax = plt.subplots(figsize=(12, 5))
-    ax.plot(x, df[y_field], marker="o", color="#4B2E83",
-            linewidth=1.5, markersize=4)
+
+    # Smooth curve via spline interpolation (needs at least 4 points).
+    # The underlying data points don't change - this only smooths the
+    # line drawn BETWEEN them, same as Logpoint's chart rendering.
+    if len(x_num) >= 4:
+        x_smooth = np.linspace(x_num.min(), x_num.max(), 300)
+        spline = make_interp_spline(x_num, y_values, k=3)
+        y_smooth = spline(x_smooth)
+        ax.plot(x_smooth, y_smooth, color="#4B2E83", linewidth=1.5)
+    else:
+        ax.plot(x_num, y_values, color="#4B2E83", linewidth=1.5)
+
+    # Actual data points plotted separately as markers on top of the curve
+    ax.plot(x_num, y_values, linestyle="None", marker="o",
+            color="#4B2E83", markersize=4)
 
     ax.set_title(title)
     ax.grid(True, alpha=0.3)
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M:%S"))
-    fig.autofmt_xdate()
 
+    # Date-aware x-axis: automatically picks sensible labels (dates for
+    # wide ranges, times for narrow ranges) instead of a fixed format
+    # that repeats "00:00:00" across a multi-day range.
+    locator = mdates.AutoDateLocator()
+    ax.xaxis.set_major_locator(locator)
+    ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
+
+    # K/M-formatted y-axis instead of scientific notation
+    ax.yaxis.set_major_formatter(FuncFormatter(_human_format_y))
+
+    fig.autofmt_xdate()
     plt.tight_layout()
     plt.savefig(out_path, dpi=150)
     plt.close(fig)

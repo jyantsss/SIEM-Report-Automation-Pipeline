@@ -145,3 +145,46 @@
 2026-08-03 12:51:32,994 [INFO] [3/6] 'top_alerts' completed successfully.
 2026-08-03 12:51:35,994 [INFO] [4/6] Running query 'internal_to_external_distinct_dest' - Internal Source to Distinct External Destination
 2026-08-03 12:51:36,089 [INFO] Submitted search_id=cbe993b9-7b93-46a1-a511-2f70b5e7a6c5 for query: source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10
+2026-08-03 13:03:15,505 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 13:03:15,506 [INFO] [1/1] Running query 'timechart' - Timechart
+2026-08-03 13:03:15,595 [INFO] Submitted search_id=e6f39041-5915-493c-984e-496b73e79c79 for query: |timechart count()
+2026-08-03 13:03:15,667 [INFO] search_id=e6f39041-5915-493c-984e-496b73e79c79 completed in ~0s
+2026-08-03 13:03:15,689 [ERROR] [1/1] 'timechart' FAILED: Array must not contain infs or nans.
+2026-08-03 13:03:15,689 [INFO] === Run summary ===
+2026-08-03 13:03:15,689 [WARNING]   timechart: FAILED - Array must not contain infs or nans.
+2026-08-03 13:03:15,689 [INFO] Completed 0/1 queries successfully.
+2026-08-03 13:03:15,690 [INFO] Images saved to: output\Acme_Corp\2026-08\images
+2026-08-03 13:03:15,690 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw
+2026-08-03 13:05:15,018 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 13:05:15,019 [INFO] [1/1] Running query 'timechart' - Timechart
+2026-08-03 13:05:15,109 [INFO] Submitted search_id=2a964590-9fb4-4a62-97e4-4da8e51c4902 for query: |timechart count()
+2026-08-03 13:06:01,040 [INFO] search_id=2a964590-9fb4-4a62-97e4-4da8e51c4902 completed in ~44s
+2026-08-03 13:06:01,226 [INFO] Saved line chart image: output\Acme_Corp\2026-08\images\timechart.png
+2026-08-03 13:06:01,226 [INFO] [1/1] 'timechart' completed successfully.
+2026-08-03 13:06:01,226 [INFO] === Run summary ===
+2026-08-03 13:06:01,226 [INFO]   timechart: SUCCESS
+2026-08-03 13:06:01,226 [INFO] Completed 1/1 queries successfully.
+2026-08-03 13:06:01,227 [INFO] Images saved to: output\Acme_Corp\2026-08\images
+2026-08-03 13:06:01,227 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw
+2026-08-03 13:10:30,762 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 13:10:30,763 [INFO] [1/1] Running query 'top_devices' - Top Devices
+2026-08-03 13:10:30,845 [INFO] Submitted search_id=0f5ade31-a287-46f3-b69e-cc64b7eaeba5 for query: device_name=* |chart count() by device_name order by count() desc limit 40
+2026-08-03 13:11:06,149 [INFO] search_id=0f5ade31-a287-46f3-b69e-cc64b7eaeba5 completed in ~34s
+2026-08-03 13:11:07,862 [INFO] Saved table image: output\Acme_Corp\2026-08\images\top_devices.png
+2026-08-03 13:11:07,863 [INFO] [1/1] 'top_devices' completed successfully.
+2026-08-03 13:11:07,863 [INFO] === Run summary ===
+2026-08-03 13:11:07,863 [INFO]   top_devices: SUCCESS
+2026-08-03 13:11:07,863 [INFO] Completed 1/1 queries successfully.
+2026-08-03 13:11:07,863 [INFO] Images saved to: output\Acme_Corp\2026-08\images
+2026-08-03 13:11:07,863 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw
+2026-08-03 13:11:36,614 [INFO] === Starting report run for Acme_Corp (2026-08) ===
+2026-08-03 13:11:36,614 [INFO] [1/1] Running query 'timechart' - Timechart
+2026-08-03 13:11:36,700 [INFO] Submitted search_id=15f3ea06-6ae6-4a7f-9c44-d7dbaab4f3bd for query: |timechart count()
+2026-08-03 13:12:18,308 [INFO] search_id=15f3ea06-6ae6-4a7f-9c44-d7dbaab4f3bd completed in ~40s
+2026-08-03 13:12:18,479 [INFO] Saved line chart image: output\Acme_Corp\2026-08\images\timechart.png
+2026-08-03 13:12:18,479 [INFO] [1/1] 'timechart' completed successfully.
+2026-08-03 13:12:18,480 [INFO] === Run summary ===
+2026-08-03 13:12:18,480 [INFO]   timechart: SUCCESS
+2026-08-03 13:12:18,480 [INFO] Completed 1/1 queries successfully.
+2026-08-03 13:12:18,480 [INFO] Images saved to: output\Acme_Corp\2026-08\images
+2026-08-03 13:12:18,480 [INFO] Raw JSON saved to: output\Acme_Corp\2026-08\raw

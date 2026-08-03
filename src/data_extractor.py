@@ -23,7 +23,7 @@ def extract_timechart(result, timestamp_field="timestamp", value_field="count()"
     for row in rows:
         ts = row.get(timestamp_field)
         children = row.get("children", [])
-        value = children[0].get(value_field) if children else None
+        value = children[0].get(value_field, 0) if children else 0
         clean_rows.append({timestamp_field: ts, value_field: value})
 
     # deliberately NOT sorted - must stay in chronological order for a line chart

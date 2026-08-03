@@ -18,7 +18,7 @@ logpoint:
 
 # Global settings for every query
 defaults:
-  time_range: "Last 30 days"
+  time_range: "2026/07/01 00:00:00 To 2026/07/31 23:59:00"
   limit: 100
   poll_interval: 2      # seconds between polls
   max_wait: 3000          # seconds before giving up on one query
