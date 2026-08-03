@@ -5,3 +5,4 @@ dataframe_image
 matplotlib
 scipy
 openpyxl
+python-dotenv

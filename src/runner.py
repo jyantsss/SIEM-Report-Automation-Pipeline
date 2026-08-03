@@ -4,12 +4,15 @@ import time
 import logging
 import yaml
 from datetime import datetime
+from dotenv import load_dotenv
 
 from src.logpoint_client import LogpointClient
 from src.data_extractor import extract_table, extract_timechart
 from src.renderer import render_table_image, render_line_chart
 from src.excel_writer import save_table_excel
 from src.date_utils import get_previous_month_range, get_previous_month_tag
+
+load_dotenv()   # reads .env file in project root, sets values as environment variables
 
 logger = logging.getLogger(__name__)
 
@@ -43,10 +46,19 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     logger.info(f"=== Starting report run for {client_name} ({month_tag}) ===")
 
     lp_cfg = cfg["logpoint"]
+
+    secret_key_env_name = lp_cfg["secret_key_env"]
+    secret_key = os.environ.get(secret_key_env_name)
+    if not secret_key:
+        raise EnvironmentError(
+            f"Environment variable '{secret_key_env_name}' is not set. "
+            f"Add it to your .env file (see .env.example)."
+        )
+
     client = LogpointClient(
         host=lp_cfg["host"],
         username=lp_cfg["username"],
-        secret_key=lp_cfg["secret_key"],
+        secret_key=secret_key,
         verify_ssl=lp_cfg.get("verify_ssl", False),
     )
     default_repos = lp_cfg["repos"]

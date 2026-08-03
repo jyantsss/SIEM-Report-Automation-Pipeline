@@ -1,10 +1,10 @@
 
-client_name: "Acme Corp"
+client_name: "Lab_Test"
 
 logpoint:
   host: "https://192.168.119.199"
   username: "thakurj"
-  secret_key: "dc7b602dd9281e92c6bc606c1b8bd606"
+  secret_key_env: "Test_Lab_Secret_Key"
   verify_ssl: false   # move to env var before production use
   # Default repos, if not specified
   repos:
