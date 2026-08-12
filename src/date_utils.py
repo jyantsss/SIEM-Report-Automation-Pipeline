@@ -13,12 +13,18 @@ def get_previous_month_tag():
     return last_day_prev_month.strftime("%Y-%m")
 
 
-def get_previous_month_range():
+def get_previous_month_range(start_time="00:00:00", end_time="23:59:59"):
     """
     Returns a Logpoint-formatted time_range string covering the FULL
     previous calendar month, relative to whatever day this is run on.
 
-    Example: if run any day in August 2026, returns:
+    start_time / end_time: the TIME portion only (HH:MM:SS), used on the
+    first and last day of the previous month. Dates are always computed
+    automatically - only the time boundaries are configurable, since some
+    clients' Logpoint instances use a non-midnight day boundary (e.g. a
+    12-hour shift cutoff instead of 00:00-23:59:59).
+
+    Example: if run any day in August 2026 with defaults, returns:
     "2026/07/01 00:00:00 To 2026/07/31 23:59:59"
 
     This works correctly across month/year boundaries (e.g. running in
@@ -30,7 +36,7 @@ def get_previous_month_range():
     last_day_prev_month = first_day_this_month - timedelta(days=1)
     first_day_prev_month = last_day_prev_month.replace(day=1)
 
-    start_str = first_day_prev_month.strftime("%Y/%m/%d 00:00:00")
-    end_str = last_day_prev_month.strftime("%Y/%m/%d 23:59:59")
+    start_str = first_day_prev_month.strftime(f"%Y/%m/%d {start_time}")
+    end_str = last_day_prev_month.strftime(f"%Y/%m/%d {end_time}")
 
     return f"{start_str} To {end_str}"

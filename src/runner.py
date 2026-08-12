@@ -69,7 +69,12 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     # If the config doesn't set defaults.time_range, automatically use the
     # full previous calendar month - matches how these reports are actually
     # run (1st week of the month, reporting on the month that just ended).
-    default_time_range = defaults.get("time_range") or get_previous_month_range()
+    # start_time/end_time let a client override just the time boundary
+    # (e.g. a 12-hour shift cutoff) while dates are still computed automatically.
+    default_time_range = defaults.get("time_range") or get_previous_month_range(
+        start_time=defaults.get("start_time", "00:00:00"),
+        end_time=defaults.get("end_time", "23:59:59"),
+    )
     logger.info(f"Using time_range: {default_time_range}")
 
     # Set up output folders for this client/month
@@ -122,7 +127,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 save_table_excel(df, excel_path)
             else:
                 df = extract_table(result, fields=item.get("fields"))
-                render_table_image(df, image_path)
+                render_table_image(df, image_path, title=title)
 
             results_summary.append((tag, "SUCCESS", None))
             logger.info(f"[{idx}/{total}] '{tag}' completed successfully.")

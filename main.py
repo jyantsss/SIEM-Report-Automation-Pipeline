@@ -7,7 +7,7 @@ def main():
     parser.add_argument(
         "--config",
         required=True,
-        help="Path to client config YAML, e.g. config/acme_client.yaml",
+        help="Path to client config YAML, e.g. config/abc_client.yaml",
     )
     args = parser.parse_args()
 

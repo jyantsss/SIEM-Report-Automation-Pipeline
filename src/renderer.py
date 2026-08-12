@@ -1,4 +1,3 @@
-import dataframe_image as dfi
 import matplotlib
 matplotlib.use("Agg")  # no GUI needed, just save to file
 import matplotlib.pyplot as plt
@@ -12,13 +11,48 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def render_table_image(df, out_path):
-    """Renders a pandas DataFrame to a clean PNG table image."""
+def render_table_image(df, out_path, title=""):
+    """
+    Renders a pandas DataFrame to a clean PNG table image using pure
+    matplotlib - no browser/Chrome dependency (unlike dataframe_image),
+    so this packages correctly into a standalone .exe via PyInstaller.
+    """
     if df.empty:
         logger.warning(f"Empty DataFrame - skipping image render for {out_path}")
         return
-    styled = df.style.hide(axis="index")
-    dfi.export(styled, out_path)
+
+    n_rows, n_cols = df.shape
+    fig_width = max(6, n_cols * 2.2)
+    fig_height = max(1.5, 0.5 + n_rows * 0.4)
+
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
+    ax.axis("off")
+
+    if title:
+        ax.set_title(title, fontsize=12, fontweight="bold", pad=12)
+
+    table = ax.table(
+        cellText=df.values,
+        colLabels=df.columns,
+        cellLoc="center",
+        loc="center",
+    )
+    table.auto_set_font_size(False)
+    table.set_fontsize(10)
+    table.scale(1, 1.6)
+
+    # Style header row and alternate row shading, similar to a typical
+    # report table look
+    for (row, col), cell in table.get_celld().items():
+        if row == 0:
+            cell.set_facecolor("#4B2E83")
+            cell.set_text_props(color="white", weight="bold")
+        elif row % 2 == 0:
+            cell.set_facecolor("#f2f2f2")
+
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
     logger.info(f"Saved table image: {out_path}")
 
 
