@@ -7,6 +7,7 @@ import numpy as np
 from scipy.interpolate import make_interp_spline
 import pandas as pd
 import logging
+from src.date_utils import parse_timestamp
 
 logger = logging.getLogger(__name__)
 
@@ -22,14 +23,22 @@ def render_table_image(df, out_path, title=""):
         return
 
     n_rows, n_cols = df.shape
-    fig_width = max(6, n_cols * 2.2)
+
+    # Estimate column widths from actual content (including header) so
+    # long text (e.g. long alert names) gets enough room instead of being
+    # squeezed into an equal-width column and overflowing the cell border.
+    col_char_widths = []
+    for col in df.columns:
+        header_len = len(str(col))
+        max_value_len = df[col].astype(str).map(len).max() if n_rows > 0 else 0
+        col_char_widths.append(max(header_len, max_value_len))
+
+    # ~0.11 inches per character is a reasonable estimate at fontsize 10
+    fig_width = max(6, sum(col_char_widths) * 0.11)
     fig_height = max(1.5, 0.5 + n_rows * 0.4)
 
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
     ax.axis("off")
-
-    if title:
-        ax.set_title(title, fontsize=12, fontweight="bold", pad=12)
 
     table = ax.table(
         cellText=df.values,
@@ -41,6 +50,10 @@ def render_table_image(df, out_path, title=""):
     table.set_fontsize(10)
     table.scale(1, 1.6)
 
+    # Size each column proportionally to its actual content instead of
+    # giving every column equal width regardless of text length
+    table.auto_set_column_width(col=list(range(n_cols)))
+
     # Style header row and alternate row shading, similar to a typical
     # report table look
     for (row, col), cell in table.get_celld().items():
@@ -50,30 +63,9 @@ def render_table_image(df, out_path, title=""):
         elif row % 2 == 0:
             cell.set_facecolor("#f2f2f2")
 
-    plt.tight_layout()
-    plt.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.savefig(out_path, dpi=150, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     logger.info(f"Saved table image: {out_path}")
-
-
-def _parse_timestamp(value):
-    """
-    Parses a single timestamp value that could be:
-    - an epoch number in seconds (e.g. 1783209600)
-    - an epoch number in milliseconds (e.g. 1783209600000)
-    - an already-formatted date string (e.g. "2026/08/03 06:28:48")
-    Logpoint can mix these within the same result set, so each value is
-    checked individually rather than assuming the whole column matches
-    one format.
-    """
-    try:
-        numeric = float(value)
-        if numeric > 1e12:
-            return pd.to_datetime(numeric, unit="ms")
-        else:
-            return pd.to_datetime(numeric, unit="s")
-    except (TypeError, ValueError):
-        return pd.to_datetime(value)
 
 
 def _human_format_y(value, pos):
@@ -106,7 +98,7 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     x_field = x_field or df.columns[0]
     y_field = y_field or df.columns[-1]
 
-    x_dates = df[x_field].apply(_parse_timestamp)
+    x_dates = df[x_field].apply(parse_timestamp)
     y_values = df[y_field].fillna(0).astype(float).values
     x_num = mdates.date2num(x_dates)
 

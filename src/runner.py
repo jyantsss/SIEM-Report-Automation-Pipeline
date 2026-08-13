@@ -49,9 +49,9 @@ def log_daily_and_total_counts(df, title, timestamp_field="timestamp", value_fie
     parsed_dates = df[timestamp_field].apply(parse_timestamp)
     daily = df.groupby(parsed_dates.dt.date)[value_field].sum()
 
-    logger.info(f"--- {title}: daily log totals ---")
-    for day, total in daily.items():
-        logger.info(f"  {day}: {int(total):,} logs")
+    # logger.info(f"--- {title}: daily log totals ---")
+    # for day, total in daily.items():
+    #     logger.info(f"  {day}: {int(total):,} logs")
 
     total_count = int(daily.sum())
     logger.info(f"--- {title}: total logs for the period: {total_count:,} ---")

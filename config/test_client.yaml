@@ -24,7 +24,7 @@ defaults:
   #
   # To run for specific dates instead of the automatic previous month,
   # set BOTH of these (format: "YYYY/MM/DD"):
-  start_date: "2026/08/01"
+  start_date: "2026/08/1"
   end_date: "2026/08/12"
   start_time: "00:00:00"
   end_time: "23:59:00"
@@ -49,13 +49,13 @@ report_items:
     #   limit: 500   # matches the "limit 40" inside the query itself
     #   fields: ["service", "count()"]
     #   viz: "excel"
-    - tag: "timechart"
-      title: "Timechart"
-      query: "|timechart count()"
-      repos:
-      - "127.0.0.1:5504/Linux"
-      limit: 500   # matches the "limit 40" inside the query itself
-      viz: "line_chart"
+    # - tag: "timechart"
+    #   title: "Timechart"
+    #   query: "|timechart count()"
+    #   repos:
+    #   - "127.0.0.1:5504/Firewall"
+    #   limit: 500   # matches the "limit 40" inside the query itself
+    #   viz: "line_chart"
 
     # - tag: "top_devices"
     #   title: "Top Devices"
@@ -70,14 +70,14 @@ report_items:
     #   limit: 40   # matches the "limit 40" inside the query itself
     #   viz: "table"
 
-    # - tag: "top_alerts"
-    #   title: "Top Alerts"
-    #   query: "alert_name=* |chart count() by alert_name order by count() desc limit 10"
-    #   repos:
-    #   - "127.0.0.1:5504/_logpoint"
-    #   fields: ["alert_name", "count()"]
-    #   limit: 10
-    #   viz: "table"
+    - tag: "top_alerts"
+      title: "Top Alerts"
+      query: "alert_name=* |chart count() by alert_name order by count() desc limit 10"
+      repos:
+      - "127.0.0.1:5504/_logpoint"
+      fields: ["alert_name", "count()"]
+      limit: 10
+      viz: "table"
 
     # - tag: "internal_to_external_distinct_dest"
     #   title: "Internal Source to Distinct External Destination"
