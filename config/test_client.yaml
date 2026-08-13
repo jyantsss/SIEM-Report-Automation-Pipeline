@@ -19,6 +19,13 @@ logpoint:
 
 # Global settings for every query
 defaults:
+  # No time_range set here on purpose - the script automatically uses the
+  # full previous calendar month (matches the monthly report workflow).
+  #
+  # To run for specific dates instead of the automatic previous month,
+  # set BOTH of these (format: "YYYY/MM/DD"):
+  start_date: "2026/08/01"
+  end_date: "2026/08/12"
   start_time: "00:00:00"
   end_time: "23:59:00"
   limit: 100
@@ -46,9 +53,7 @@ report_items:
       title: "Timechart"
       query: "|timechart count()"
       repos:
-      - "127.0.0.1:5504/_LogPointAlerts"
-      - "127.0.0.1:5504/_logpoint"
-      - "127.0.0.1:5504/default"
+      - "127.0.0.1:5504/Linux"
       limit: 500   # matches the "limit 40" inside the query itself
       viz: "line_chart"
 

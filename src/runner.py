@@ -10,7 +10,7 @@ from src.logpoint_client import LogpointClient
 from src.data_extractor import extract_table, extract_timechart
 from src.renderer import render_table_image, render_line_chart
 from src.excel_writer import save_table_excel
-from src.date_utils import get_previous_month_range, get_previous_month_tag
+from src.date_utils import build_time_range, get_previous_month_tag, parse_timestamp
 
 load_dotenv()   # reads .env file in project root, sets values as environment variables
 
@@ -34,6 +34,27 @@ def setup_logging(client_name, month_tag, logs_dir):
             logging.StreamHandler(),  # also print to console
         ],
     )
+
+
+def log_daily_and_total_counts(df, title, timestamp_field="timestamp", value_field="count()"):
+    """
+    Given a timechart DataFrame (timestamp + count() per bucket), logs
+    the total log count per calendar day, plus the grand total for the
+    whole period, to the console/log file.
+    """
+    if df.empty:
+        logger.warning(f"No data to summarize for '{title}'")
+        return
+
+    parsed_dates = df[timestamp_field].apply(parse_timestamp)
+    daily = df.groupby(parsed_dates.dt.date)[value_field].sum()
+
+    logger.info(f"--- {title}: daily log totals ---")
+    for day, total in daily.items():
+        logger.info(f"  {day}: {int(total):,} logs")
+
+    total_count = int(daily.sum())
+    logger.info(f"--- {title}: total logs for the period: {total_count:,} ---")
 
 
 def run_client_report(config_path, output_root="output", logs_root="logs"):
@@ -66,12 +87,15 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     defaults = cfg.get("defaults", {})
     delay_between_queries = defaults.get("delay_between_queries", 3)
 
-    # If the config doesn't set defaults.time_range, automatically use the
-    # full previous calendar month - matches how these reports are actually
-    # run (1st week of the month, reporting on the month that just ended).
-    # start_time/end_time let a client override just the time boundary
-    # (e.g. a 12-hour shift cutoff) while dates are still computed automatically.
-    default_time_range = defaults.get("time_range") or get_previous_month_range(
+    # Priority order for time_range:
+    #   1. defaults.time_range - explicit full override (e.g. "Last 7 days")
+    #   2. defaults.start_date + end_date - explicit dates, auto time boundary
+    #   3. nothing set - automatic full previous calendar month
+    # start_time/end_time apply in cases 2 and 3, letting a client override
+    # just the time boundary (e.g. a 12-hour shift cutoff).
+    default_time_range = defaults.get("time_range") or build_time_range(
+        start_date=defaults.get("start_date"),
+        end_date=defaults.get("end_date"),
         start_time=defaults.get("start_time", "00:00:00"),
         end_time=defaults.get("end_time", "23:59:59"),
     )
@@ -121,6 +145,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 # list per row), so use the dedicated timechart extractor
                 df = extract_timechart(result)
                 render_line_chart(df, image_path, title=title)
+                log_daily_and_total_counts(df, title)
             elif viz == "excel":
                 df = extract_table(result, fields=item.get("fields"))
                 excel_path = os.path.join(excel_dir, f"{tag}.xlsx")
