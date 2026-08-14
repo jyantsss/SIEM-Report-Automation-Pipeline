@@ -37,6 +37,7 @@ defaults:
 # "fields" is optional per query - if omitted, the extractor auto-detects
 # every field that isn't Logpoint's internal metadata (useful for
 # timechart, where the exact bucket field name isn't known ahead of time).
+# must mention field in each query tag, if you want to get fields sequence in desired order
 # Check the raw JSON in output/<client>/<month>/raw/<tag>.json after the
 # first run to confirm the auto-detected fields look right.
 report_items:
@@ -70,21 +71,37 @@ report_items:
     #   limit: 40   # matches the "limit 40" inside the query itself
     #   viz: "table"
 
-    - tag: "top_alerts"
-      title: "Top Alerts"
-      query: "alert_name=* |chart count() by alert_name order by count() desc limit 10"
+    # - tag: "top_alerts"
+    #   title: "Top Alerts"
+    #   query: "alert_name=* |chart count() by alert_name order by count() desc limit 10"
+    #   repos:
+    #   - "127.0.0.1:5504/_logpoint"
+    #   fields: ["alert_name", "count()"]
+    #   limit: 10
+    #   viz: "table"
+
+    - tag: "internal_to_external_distinct_dest"
+      title: "Internal Source to Distinct External Destination"
+      query: "source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address"
       repos:
-      - "127.0.0.1:5504/_logpoint"
-      fields: ["alert_name", "count()"]
+      - "127.0.0.1:5504/Firewall"
+      fields: ["source_address", "distinct_count(destination_address)"]
       limit: 10
       viz: "table"
 
-    # - tag: "internal_to_external_distinct_dest"
-    #   title: "Internal Source to Distinct External Destination"
-    #   query: "source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address limit 10"
+    # - tag: "off hour linux"
+    #   title: "off hour linux"
+    #   query: "((hour(log_ts)>0 hour(log_ts)<9) OR hour(log_ts)>20) norm_id=Unix label=User label=Login  user=* source_address=*| chart count() by day(log_ts),hour(log_ts),user,source_address,device_ip,device_name order by count() desc limit 10"
     #   repos:
-    #   - "127.0.0.1:5504/Firewall"
-    #   fields: ["source_address", "distinct_count(destination_address)"]
+    #   - "127.0.0.1:5504/Linux"
+    #   fields:
+    #   - "day(log_ts)"
+    #   - "hour(log_ts)"
+    #   - "user"
+    #   - "source_address"
+    #   - "device_ip"
+    #   - "device_name"
+    #   - "count()"
     #   limit: 10
     #   viz: "table"
 

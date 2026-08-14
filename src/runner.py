@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 from src.logpoint_client import LogpointClient
 from src.data_extractor import extract_table, extract_timechart
-from src.renderer import render_table_image, render_line_chart
+from src.renderer import render_table_image_paginated, render_line_chart
 from src.excel_writer import save_table_excel
 from src.date_utils import build_time_range, get_previous_month_tag, parse_timestamp
 
@@ -39,8 +39,7 @@ def setup_logging(client_name, month_tag, logs_dir):
 def log_daily_and_total_counts(df, title, timestamp_field="timestamp", value_field="count()"):
     """
     Given a timechart DataFrame (timestamp + count() per bucket), logs
-    the total log count per calendar day, plus the grand total for the
-    whole period, to the console/log file.
+    the total log count for the whole period to the console/log file.
     """
     if df.empty:
         logger.warning(f"No data to summarize for '{title}'")
@@ -49,12 +48,8 @@ def log_daily_and_total_counts(df, title, timestamp_field="timestamp", value_fie
     parsed_dates = df[timestamp_field].apply(parse_timestamp)
     daily = df.groupby(parsed_dates.dt.date)[value_field].sum()
 
-    # logger.info(f"--- {title}: daily log totals ---")
-    # for day, total in daily.items():
-    #     logger.info(f"  {day}: {int(total):,} logs")
-
     total_count = int(daily.sum())
-    logger.info(f"--- {title}: total logs for the period: {total_count:,} ---")
+    logger.info(f"{title}: total logs for the period: {total_count:,}")
 
 
 def run_client_report(config_path, output_root="output", logs_root="logs"):
@@ -152,7 +147,7 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 save_table_excel(df, excel_path)
             else:
                 df = extract_table(result, fields=item.get("fields"))
-                render_table_image(df, image_path, title=title)
+                render_table_image_paginated(df, image_path, title=title, max_rows=10)
 
             results_summary.append((tag, "SUCCESS", None))
             logger.info(f"[{idx}/{total}] '{tag}' completed successfully.")

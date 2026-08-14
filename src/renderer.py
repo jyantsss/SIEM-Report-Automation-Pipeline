@@ -7,9 +7,39 @@ import numpy as np
 from scipy.interpolate import make_interp_spline
 import pandas as pd
 import logging
+import os
+import string
 from src.date_utils import parse_timestamp
 
 logger = logging.getLogger(__name__)
+
+
+def render_table_image_paginated(df, out_path, title="", max_rows=10):
+    """
+    Renders a DataFrame as one or more table images, splitting into
+    chunks of at most max_rows rows each.
+
+    If the table fits within max_rows, a single image is created at
+    out_path exactly as before (no suffix). If it doesn't fit, it's split
+    into multiple images named by appending _a, _b, _c... before the
+    extension (e.g. top_alerts_a.png, top_alerts_b.png), each with at
+    most max_rows rows.
+    """
+    if df.empty:
+        logger.warning(f"Empty DataFrame - skipping image render for {out_path}")
+        return
+
+    if len(df) <= max_rows:
+        render_table_image(df, out_path, title=title)
+        return
+
+    base, ext = os.path.splitext(out_path)
+    for idx, start in enumerate(range(0, len(df), max_rows)):
+        chunk = df.iloc[start:start + max_rows]
+        # a, b, c... for the first 26 chunks; falls back to _26, _27... beyond that
+        suffix = string.ascii_lowercase[idx] if idx < 26 else str(idx)
+        chunk_path = f"{base}_{suffix}{ext}"
+        render_table_image(chunk, chunk_path, title=title)
 
 
 def render_table_image(df, out_path, title=""):
