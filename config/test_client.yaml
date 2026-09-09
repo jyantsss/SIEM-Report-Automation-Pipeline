@@ -31,8 +31,8 @@ defaults:
   limit: 100
   poll_interval: 2      # seconds between polls
   max_wait: 3000          # seconds before giving up on one query
-  delay_between_queries: 3   # seconds to pause AFTER one query finishes, before starting next
-
+  delay_between_queries: 3 # seconds to pause AFTER one query finishes, before starting next
+  utc_offset_hours: 5.75    
 
 # "fields" is optional per query - if omitted, the extractor auto-detects
 # every field that isn't Logpoint's internal metadata (useful for

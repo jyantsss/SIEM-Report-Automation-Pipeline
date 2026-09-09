@@ -88,11 +88,15 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     #   3. nothing set - automatic full previous calendar month
     # start_time/end_time apply in cases 2 and 3, letting a client override
     # just the time boundary (e.g. a 12-hour shift cutoff).
+    # utc_offset_hours compensates for Logpoint's API interpreting date
+    # strings as UTC (confirmed by comparing UI vs script results) - set
+    # to the client's real UTC offset (e.g. 5.75 for Nepal) if needed.
     default_time_range = defaults.get("time_range") or build_time_range(
         start_date=defaults.get("start_date"),
         end_date=defaults.get("end_date"),
         start_time=defaults.get("start_time", "00:00:00"),
         end_time=defaults.get("end_time", "23:59:59"),
+        utc_offset_hours=defaults.get("utc_offset_hours", 0),
     )
     logger.info(f"Using time_range: {default_time_range}")
 
