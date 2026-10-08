@@ -14,10 +14,17 @@ from src.date_utils import parse_timestamp
 logger = logging.getLogger(__name__)
 
 
-def render_table_image_paginated(df, out_path, title="", max_rows=10):
+def render_table_image_paginated(df, out_path, title="", max_rows=10,
+                                  max_total_rows=60):
     """
     Renders a DataFrame as one or more table images, splitting into
     chunks of at most max_rows rows each.
+
+    Only the top max_total_rows rows are kept (df is already sorted
+    highest-first by extract_table), so with the defaults (60 total, 10
+    per image) at most 6 images are produced - and all 6 only appear
+    when the result has 60 or more rows. Smaller results produce
+    proportionally fewer images.
 
     If the table fits within max_rows, a single image is created at
     out_path exactly as before (no suffix). If it doesn't fit, it's split
@@ -28,6 +35,13 @@ def render_table_image_paginated(df, out_path, title="", max_rows=10):
     if df.empty:
         logger.warning(f"Empty DataFrame - skipping image render for {out_path}")
         return
+
+    if max_total_rows and len(df) > max_total_rows:
+        logger.info(
+            f"Result has {len(df)} rows - keeping top {max_total_rows} only "
+            f"for {os.path.basename(out_path)}"
+        )
+        df = df.head(max_total_rows)
 
     if len(df) <= max_rows:
         render_table_image(df, out_path, title=title)

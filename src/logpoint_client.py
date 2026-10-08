@@ -42,6 +42,12 @@ class LogpointClient:
         """
         Submits a query and polls until complete. Returns the final
         response dict (contains 'rows', 'columns', etc.).
+
+        If max_wait seconds pass before Logpoint marks the search final,
+        this returns the most recent (partial) response instead of
+        raising, with result["partial"] = True so callers can flag it.
+        Partial counts are lower than the true totals, since Logpoint
+        is still aggregating when we stop asking.
         """
         submit_data = self._post({
             "query": query,
@@ -53,15 +59,27 @@ class LogpointClient:
         search_id = submit_data["search_id"]
         logger.info(f"Submitted search_id={search_id} for query: {query}")
 
-        elapsed = 0
-        while elapsed < max_wait:
+        start = time.monotonic()
+        last_result = None
+
+        while True:
             poll_result = self._post({"search_id": search_id})
+            last_result = poll_result
+            elapsed = int(time.monotonic() - start)
 
             if poll_result.get("final"):
                 logger.info(f"search_id={search_id} completed in ~{elapsed}s")
+                poll_result["partial"] = False
                 return poll_result
 
-            time.sleep(poll_interval)
-            elapsed += poll_interval
+            if elapsed >= max_wait:
+                break
 
-        raise TimeoutError(f"search_id={search_id} did not finish within {max_wait}s")
+            time.sleep(poll_interval)
+
+        logger.warning(
+            f"search_id={search_id} not final after {max_wait}s - "
+            f"returning partial result collected so far"
+        )
+        last_result["partial"] = True
+        return last_result

@@ -127,8 +127,15 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 repos=query_repos,
                 limit=item.get("limit", defaults.get("limit", 100)),
                 poll_interval=defaults.get("poll_interval", 2),
-                max_wait=defaults.get("max_wait", 120),
+                max_wait=item.get("max_wait", defaults.get("max_wait", 120)),
             )
+
+            is_partial = bool(result.get("partial"))
+            if is_partial:
+                logger.warning(
+                    f"[{idx}/{total}] '{tag}' timed out - using PARTIAL results "
+                    f"(counts will be lower than the true totals)"
+                )
 
             # Save raw JSON for audit / re-render without re-querying
             raw_path = os.path.join(raw_dir, f"{tag}.json")
@@ -151,10 +158,17 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                 save_table_excel(df, excel_path)
             else:
                 df = extract_table(result, fields=item.get("fields"))
-                render_table_image_paginated(df, image_path, title=title, max_rows=10)
+                render_table_image_paginated(
+                    df, image_path, title=title, max_rows=10,
+                    max_total_rows=item.get("max_rows", defaults.get("max_rows", 60)),
+                )
 
-            results_summary.append((tag, "SUCCESS", None))
-            logger.info(f"[{idx}/{total}] '{tag}' completed successfully.")
+            if is_partial:
+                results_summary.append((tag, "PARTIAL", "timed out - partial results saved"))
+                logger.info(f"[{idx}/{total}] '{tag}' saved with PARTIAL results.")
+            else:
+                results_summary.append((tag, "SUCCESS", None))
+                logger.info(f"[{idx}/{total}] '{tag}' completed successfully.")
 
         except Exception as e:
             logger.error(f"[{idx}/{total}] '{tag}' FAILED: {e}")
@@ -171,11 +185,17 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     for tag, status, error in results_summary:
         if status == "SUCCESS":
             logger.info(f"  {tag}: SUCCESS")
+        elif status == "PARTIAL":
+            logger.warning(f"  {tag}: PARTIAL - {error}")
         else:
             logger.warning(f"  {tag}: FAILED - {error}")
 
     success_count = sum(1 for _, status, _ in results_summary if status == "SUCCESS")
-    logger.info(f"Completed {success_count}/{total} queries successfully.")
+    partial_count = sum(1 for _, status, _ in results_summary if status == "PARTIAL")
+    logger.info(
+        f"Completed {success_count}/{total} queries fully, "
+        f"{partial_count} partial (timed out)."
+    )
     logger.info(f"Images saved to: {images_dir}")
     logger.info(f"Excel files saved to: {excel_dir}")
     logger.info(f"Raw JSON saved to: {raw_dir}")

@@ -1,5 +1,5 @@
 ('C:\\Users\\hp\\Documents\\Monthly '
- 'Report\\Logpoint_Report_Automation\\build\\main\\PYZ-00.pyz',
+ 'Report\\SIEM-Report-Automation-Pipeline\\build\\main\\PYZ-00.pyz',
  [('PIL',
    'C:\\Users\\hp\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\PIL\\__init__.py',
    'PYMODULE'),
@@ -5421,31 +5421,31 @@
    'PYMODULE'),
   ('src',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\__init__.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\__init__.py',
    'PYMODULE'),
   ('src.data_extractor',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\data_extractor.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\data_extractor.py',
    'PYMODULE'),
   ('src.date_utils',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\date_utils.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\date_utils.py',
    'PYMODULE'),
   ('src.excel_writer',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\excel_writer.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\excel_writer.py',
    'PYMODULE'),
   ('src.logpoint_client',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\logpoint_client.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\logpoint_client.py',
    'PYMODULE'),
   ('src.renderer',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\renderer.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\renderer.py',
    'PYMODULE'),
   ('src.runner',
    'C:\\Users\\hp\\Documents\\Monthly '
-   'Report\\Logpoint_Report_Automation\\src\\runner.py',
+   'Report\\SIEM-Report-Automation-Pipeline\\src\\runner.py',
    'PYMODULE'),
   ('ssl',
    'C:\\Users\\hp\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\ssl.py',
