@@ -3,13 +3,12 @@ client_name: "Lab_Test"
 
 logpoint:
   host: "https://192.168.119.199"
-  username: "thakurj"
-  secret_key_env: "Test_Lab_Secret_Key"
+  username: "your_username"
+  secret_key_env: "Secret_Key"
   verify_ssl: false   # move to env var before production use
   # Default repos, if not specified
   repos:
     - "127.0.0.1:5504/Firewall"
-    - "127.0.0.1:5504/HaProxy"
     - "127.0.0.1:5504/Linux"
     - "127.0.0.1:5504/Security_Devices"
     - "127.0.0.1:5504/Windows"
@@ -19,11 +18,6 @@ logpoint:
 
 # Global settings for every query
 defaults:
-  # No time_range set here on purpose - the script automatically uses the
-  # full previous calendar month (matches the monthly report workflow).
-  #
-  # To run for specific dates instead of the automatic previous month,
-  # set BOTH of these (format: "YYYY/MM/DD"):
   start_date: "2026/08/1"
   end_date: "2026/08/12"
   start_time: "00:00:00"
@@ -41,15 +35,16 @@ defaults:
 # Check the raw JSON in output/<client>/<month>/raw/<tag>.json after the
 # first run to confirm the auto-detected fields look right.
 report_items:
+  # - tag: "unique_short_name"
+  #   title: "Human Readable Title For The Report"
+  #   query: "your logpoint query here"
+  #   repos: ["127.0.0.1:5504/SomeRepo"]     # optional, defaults to logpoint.repos if omitted
+  #   fields: ["field1", "field2"]            # optional, auto-detects if omitted
+  #   time_range: "Last 7 days"                # optional override of default
+  #   limit: 50                                 # optional override of default
+  #   viz: "table"                               #format of the output
 
-    # - tag: "top services"
-    #   title: "Top Services"
-    #   query: "service=* | chart count() by service"
-    #   repos:
-    #   - "127.0.0.1:5504/Firewall"
-    #   limit: 500   # matches the "limit 40" inside the query itself
-    #   fields: ["service", "count()"]
-    #   viz: "excel"
+  #examples:
     # - tag: "timechart"
     #   title: "Timechart"
     #   query: "|timechart count()"
@@ -57,19 +52,6 @@ report_items:
     #   - "127.0.0.1:5504/Firewall"
     #   limit: 500   # matches the "limit 40" inside the query itself
     #   viz: "line_chart"
-
-    # - tag: "top_devices"
-    #   title: "Top Devices"
-    #   query: "device_name=* |chart count() by device_name order by count() desc limit 40"
-    #   repos:
-    #   - "127.0.0.1:5504/Firewall"
-    #   - "127.0.0.1:5504/HaProxy"
-    #   - "127.0.0.1:5504/Linux"
-    #   - "127.0.0.1:5504/Security_Devices"
-    #   - "127.0.0.1:5504/Windows"
-    #   fields: ["device_name", "count()"]
-    #   limit: 40   # matches the "limit 40" inside the query itself
-    #   viz: "table"
 
     # - tag: "top_alerts"
     #   title: "Top Alerts"
@@ -79,55 +61,3 @@ report_items:
     #   fields: ["alert_name", "count()"]
     #   limit: 10
     #   viz: "table"
-
-    - tag: "internal_to_external_distinct_dest"
-      title: "Internal Source to Distinct External Destination"
-      query: "source_address IN HOMENET -destination_address IN HOMENET |chart distinct_count(destination_address) by source_address"
-      repos:
-      - "127.0.0.1:5504/Firewall"
-      fields: ["source_address", "distinct_count(destination_address)"]
-      limit: 10
-      viz: "table"
-
-    # - tag: "off hour linux"
-    #   title: "off hour linux"
-    #   query: "((hour(log_ts)>0 hour(log_ts)<9) OR hour(log_ts)>20) norm_id=Unix label=User label=Login  user=* source_address=*| chart count() by day(log_ts),hour(log_ts),user,source_address,device_ip,device_name order by count() desc limit 10"
-    #   repos:
-    #   - "127.0.0.1:5504/Linux"
-    #   fields:
-    #   - "day(log_ts)"
-    #   - "hour(log_ts)"
-    #   - "user"
-    #   - "source_address"
-    #   - "device_ip"
-    #   - "device_name"
-    #   - "count()"
-    #   limit: 10
-    #   viz: "table"
-
-    # - tag: "external_to_internal_distinct_source"
-    #   title: "Distinct External Source to Internal Destination"
-    #   query: "-source_address IN HOMENET destination_address IN HOMENET |chart distinct_count(source_address) by destination_address limit 10"
-    #   repos:
-    #   - "127.0.0.1:5504/Firewall"
-    #   fields: ["destination_address", "distinct_count(source_address)"]
-    #   limit: 10
-    #   viz: "table"
-
-    # - tag: "internal_to_external_threat_intel"
-    #   title: "Internal Host Communicating with External Host (Threat Intelligence)"
-    #   query: "source_address in HOMENET destination_address=* action=accept |process ti(destination_address) |chart count() by source_address,destination_address, action order by count() desc"
-    #   repos:
-    #   - "127.0.0.1:5504/Firewall"
-    #   fields: ["source_address", "destination_address", "action", "count()"]
-    #   limit: 100
-    #   viz: "table"
-
-  
-  # - tag: "unique_short_name"
-  #   title: "Human Readable Title For The Report"
-  #   query: "your logpoint query here"
-  #   repos: ["127.0.0.1:5504/SomeRepo"]     # optional, defaults to logpoint.repos if omitted
-  #   fields: ["field1", "field2"]            # optional, auto-detects if omitted
-  #   time_range: "Last 7 days"                # optional override of default
-  #   limit: 50                                 # optional override of default

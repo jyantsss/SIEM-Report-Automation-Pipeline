@@ -16,22 +16,7 @@ logger = logging.getLogger(__name__)
 
 def render_table_image_paginated(df, out_path, title="", max_rows=10,
                                   max_total_rows=60):
-    """
-    Renders a DataFrame as one or more table images, splitting into
-    chunks of at most max_rows rows each.
 
-    Only the top max_total_rows rows are kept (df is already sorted
-    highest-first by extract_table), so with the defaults (60 total, 10
-    per image) at most 6 images are produced - and all 6 only appear
-    when the result has 60 or more rows. Smaller results produce
-    proportionally fewer images.
-
-    If the table fits within max_rows, a single image is created at
-    out_path exactly as before (no suffix). If it doesn't fit, it's split
-    into multiple images named by appending _a, _b, _c... before the
-    extension (e.g. top_alerts_a.png, top_alerts_b.png), each with at
-    most max_rows rows.
-    """
     if df.empty:
         logger.warning(f"Empty DataFrame - skipping image render for {out_path}")
         return
@@ -68,9 +53,6 @@ def render_table_image(df, out_path, title=""):
 
     n_rows, n_cols = df.shape
 
-    # Estimate column widths from actual content (including header) so
-    # long text (e.g. long alert names) gets enough room instead of being
-    # squeezed into an equal-width column and overflowing the cell border.
     col_char_widths = []
     for col in df.columns:
         header_len = len(str(col))
@@ -94,12 +76,9 @@ def render_table_image(df, out_path, title=""):
     table.set_fontsize(10)
     table.scale(1, 1.6)
 
-    # Size each column proportionally to its actual content instead of
-    # giving every column equal width regardless of text length
     table.auto_set_column_width(col=list(range(n_cols)))
 
-    # Style header row and alternate row shading, similar to a typical
-    # report table look
+    
     for (row, col), cell in table.get_celld().items():
         if row == 0:
             cell.set_facecolor("#4B2E83")
@@ -146,7 +125,6 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     y_values = df[y_field].fillna(0).astype(float).values
     x_num = mdates.date2num(x_dates)
 
-    # drop any points where the timestamp itself failed to parse (NaT)
     valid = ~pd.isna(x_num)
     x_num = x_num[valid]
     y_values = y_values[valid]
@@ -157,9 +135,6 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
 
     fig, ax = plt.subplots(figsize=(12, 5))
 
-    # Smooth curve via spline interpolation (needs at least 4 points).
-    # The underlying data points don't change - this only smooths the
-    # line drawn BETWEEN them, same as Logpoint's chart rendering.
     if len(x_num) >= 4:
         x_smooth = np.linspace(x_num.min(), x_num.max(), 300)
         spline = make_interp_spline(x_num, y_values, k=3)
@@ -168,7 +143,6 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     else:
         ax.plot(x_num, y_values, color="#4B2E83", linewidth=1.5)
 
-    # Actual data points plotted separately as markers on top of the curve
     ax.plot(x_num, y_values, linestyle="None", marker="o",
             color="#4B2E83", markersize=4)
 
@@ -176,14 +150,10 @@ def render_line_chart(df, out_path, title="", x_field=None, y_field=None):
     ax.grid(True, alpha=0.3)
     ax.set_xlim(x_num.min(), x_num.max())
 
-    # Date-aware x-axis: automatically picks sensible labels (dates for
-    # wide ranges, times for narrow ranges) instead of a fixed format
-    # that repeats "00:00:00" across a multi-day range.
     locator = mdates.AutoDateLocator()
     ax.xaxis.set_major_locator(locator)
     ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
 
-    # K/M-formatted y-axis instead of scientific notation
     ax.yaxis.set_major_formatter(FuncFormatter(_human_format_y))
 
     fig.autofmt_xdate()

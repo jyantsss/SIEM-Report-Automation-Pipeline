@@ -7,7 +7,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 
 from src.logpoint_client import LogpointClient
-from src.data_extractor import extract_table, extract_timechart
+from src.data_extractor import extract_table, extract_timechart, convert_epoch_columns
 from src.renderer import render_table_image_paginated, render_line_chart
 from src.excel_writer import save_table_excel
 from src.date_utils import build_time_range, get_previous_month_tag, parse_timestamp
@@ -100,7 +100,6 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
     )
     logger.info(f"Using time_range: {default_time_range}")
 
-    # Set up output folders for this client/month
     base_dir = os.path.join(output_root, client_name, month_tag)
     raw_dir = os.path.join(base_dir, "raw")
     images_dir = os.path.join(base_dir, "images")
@@ -137,27 +136,27 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
                     f"(counts will be lower than the true totals)"
                 )
 
-            # Save raw JSON for audit / re-render without re-querying
             raw_path = os.path.join(raw_dir, f"{tag}.json")
             with open(raw_path, "w") as f:
                 json.dump(result, f, indent=2)
 
-            # Extract + render
             viz = item.get("viz", "table")
             image_path = os.path.join(images_dir, f"{tag}.png")
 
             if viz == "line_chart":
-                # timechart rows are nested (count() is inside a "children"
-                # list per row), so use the dedicated timechart extractor
                 df = extract_timechart(result)
                 render_line_chart(df, image_path, title=title)
                 log_daily_and_total_counts(df, title)
             elif viz == "excel":
                 df = extract_table(result, fields=item.get("fields"))
+                df = convert_epoch_columns(
+                    df, item.get("datetime_fields"), defaults.get("utc_offset_hours", 0))
                 excel_path = os.path.join(excel_dir, f"{tag}.xlsx")
                 save_table_excel(df, excel_path)
             else:
                 df = extract_table(result, fields=item.get("fields"))
+                df = convert_epoch_columns(
+                    df, item.get("datetime_fields"), defaults.get("utc_offset_hours", 0))
                 render_table_image_paginated(
                     df, image_path, title=title, max_rows=10,
                     max_total_rows=item.get("max_rows", defaults.get("max_rows", 60)),
@@ -173,14 +172,9 @@ def run_client_report(config_path, output_root="output", logs_root="logs"):
         except Exception as e:
             logger.error(f"[{idx}/{total}] '{tag}' FAILED: {e}")
             results_summary.append((tag, "FAILED", str(e)))
-
-        # Deliberate pause between queries to keep load low on the client's
-        # Logpoint instance, even though each call above already blocks
-        # until that query is fully done.
         if idx < total:
             time.sleep(delay_between_queries)
 
-    # Final summary
     logger.info("=== Run summary ===")
     for tag, status, error in results_summary:
         if status == "SUCCESS":

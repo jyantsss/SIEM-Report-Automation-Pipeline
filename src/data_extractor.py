@@ -1,20 +1,33 @@
 import pandas as pd
 
 
+def convert_epoch_columns(df, columns=None, utc_offset_hours=0):
+
+    targets = set(columns or [])
+    if "log_ts" in df.columns:
+        targets.add("log_ts")
+
+    for col in targets:
+        if col not in df.columns:
+            continue
+
+        def _convert(value):
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                return value
+            if number < 1e9:      # too small to be an epoch - leave as is
+                return value
+            unit = "ms" if number > 1e12 else "s"
+            dt = pd.to_datetime(number, unit=unit) + pd.Timedelta(hours=utc_offset_hours)
+            return dt.strftime("%Y/%m/%d %H:%M:%S")
+
+        df[col] = df[col].apply(_convert)
+
+    return df
+
+
 def extract_timechart(result, timestamp_field="timestamp", value_field="count()"):
-    """
-    Timechart responses have a different (nested) row shape than normal
-    chart queries - the metric isn't a top-level field, it's inside a
-    'children' list per row, e.g.:
-
-    {
-      "timestamp": "2026/08/03 06:28:48",
-      "children": [ { "count()": 783, ... } ]
-    }
-
-    This flattens that into a simple two-column DataFrame:
-    timestamp | count()
-    """
     rows = result.get("rows", [])
     if not rows:
         return pd.DataFrame(columns=[timestamp_field, value_field])
@@ -31,20 +44,6 @@ def extract_timechart(result, timestamp_field="timestamp", value_field="count()"
 
 
 def extract_table(result, fields=None, sort=True):
-    """
-    Pulls the requested fields out of raw Logpoint rows, dropping
-    internal metadata fields (_type_str, _group, etc.).
-
-    fields: list/tuple of raw field names to keep, e.g. ["device_ip", "count()"]
-            If None, auto-detects by keeping every field that does NOT
-            start with "_" (Logpoint's internal metadata fields all do).
-            Useful for queries like timechart where the exact field name
-            isn't known ahead of time.
-    sort:   If True (default), sorts by the last column descending -
-            correct for "top N" style tables. Set to False for time
-            series data (e.g. timechart) where rows must stay in
-            chronological order instead of being reordered by value.
-    """
     rows = result.get("rows", [])
     if not rows:
         return pd.DataFrame(columns=fields or [])

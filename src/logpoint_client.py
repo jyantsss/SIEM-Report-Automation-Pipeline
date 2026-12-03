@@ -10,12 +10,6 @@ logger = logging.getLogger(__name__)
 
 
 class LogpointClient:
-    """
-    Wraps the Logpoint search flow confirmed working against this instance:
-    a single /getsearchlogs endpoint used both to submit a query (returns
-    a search_id) and to poll for results (send back the search_id, repeat
-    until the response has final=True).
-    """
 
     def __init__(self, host, username, secret_key, verify_ssl=False):
         self.host = host.rstrip("/")
@@ -39,16 +33,6 @@ class LogpointClient:
 
     def run_search(self, query, time_range, repos, max_wait, limit=100,
                     poll_interval=2):
-        """
-        Submits a query and polls until complete. Returns the final
-        response dict (contains 'rows', 'columns', etc.).
-
-        If max_wait seconds pass before Logpoint marks the search final,
-        this returns the most recent (partial) response instead of
-        raising, with result["partial"] = True so callers can flag it.
-        Partial counts are lower than the true totals, since Logpoint
-        is still aggregating when we stop asking.
-        """
         submit_data = self._post({
             "query": query,
             "time_range": time_range,
