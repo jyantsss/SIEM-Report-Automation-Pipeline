@@ -174,3 +174,5 @@ pyinstaller --onefile --name main main.py
 
 The new `main.exe` will be in the `dist/` folder - copy it to replace
 the old one.
+
+Made out of curiosity by Jayanti Thakur
